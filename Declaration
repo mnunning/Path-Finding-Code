@@ -1,3 +1,25 @@
+(GVLs)
+VAR_GLOBAL
+	
+	arrPoses : ARRAY[0..11] OF ST_RestingPose := [
+		(nPoseID := 0, stQuat := (x := 0, y := 0, z := 0, w := 0)),
+		(nPoseID := 1, stQuat := (x := 0, y := 0, z :=-0.7071, w := 0.7071)),
+		(nPoseID := 2, stQuat := (x := 0, y := 0, z :=-1, w := 0)),
+		(nPoseID := 3, stQuat := (x := 0, y := 0, z :=-0.7071, w := -0.7071)),
+		(nPoseID := 4, stQuat := (x := 0, y := -0.7071, z := 0, w := 0.7071)),
+		(nPoseID := 5, stQuat := (x := -0.5, y:= -0.5, z := -0.5, w := -0.5)),
+		(nPoseID := 6, stQuat := (x := -0.7071, y := 0, z := 0, w := 0.7071)),
+		(nPoseID := 7, stQuat := (x := -0.5, y := 0.5, z := -0.5, w := 0.5)),
+		(nPoseID := 8, stQuat := (x := 0, y := 0.7071, z := -0.7071, w := 0)),
+		(nPoseID := 9, stQuat := (x := 0.5, y := 0.5, z := -0.5, w := -0.5)),
+		(nPoseID := 10, stQuat := (x := 0, y:= 0.7071, z := 0, w := 0.7071)),
+		(nPoseID := 11, stQuat := (x := 0.5, y:= 0.5, z := -0.5, w:= 0.5))];
+		
+END_VAR
+
+
+/////
+
 PROGRAM MAIN
 
 VAR
@@ -16,34 +38,59 @@ VAR
 	Path : ARRAY[0..11] OF INT;
 	PathLength : INT := 0;
 	CurrentPose := INT;
+	MinDistance := REAL;
 
 END_VAR
 
 
   ////
 
-  
-		//initial dijkstra path finding using x/z axis and degrees turned
-Cost[i,j] :=
-    SQRT(
-        (arrPoses[i].stQuat.x - arrPoses[j].stQuat.x) *
-        (arrPoses[i].stQuat.x - arrPoses[j].stQuat.x)
+FOR i := 0 to 11 DO
+	FOR j := 0 to 11 DO
 
-        +
+	Cost[i,j] :=
+    	SQRT(
+        	(arrPoses[i].stQuat.x - arrPoses[j].stQuat.x) *
+        	(arrPoses[i].stQuat.x - arrPoses[j].stQuat.x)
 
-        (arrPoses[i].stQuat.y - arrPoses[j].stQuat.y) *
-        (arrPoses[i].stQuat.y - arrPoses[j].stQuat.y)
+        	+
 
-        +
+        	(arrPoses[i].stQuat.y - arrPoses[j].stQuat.y) *
+        	(arrPoses[i].stQuat.y - arrPoses[j].stQuat.y)
 
-        (arrPoses[i].stQuat.z - arrPoses[j].stQuat.z) *
-        (arrPoses[i].stQuat.z - arrPoses[j].stQuat.z)
+        	+
 
-        +
+        	(arrPoses[i].stQuat.z - arrPoses[j].stQuat.z) *
+        	(arrPoses[i].stQuat.z - arrPoses[j].stQuat.z)
 
-        (arrPoses[i].stQuat.w - arrPoses[j].stQuat.w) *
-        (arrPoses[i].stQuat.w - arrPoses[j].stQuat.w)
-    );
+        	+
+
+        	(arrPoses[i].stQuat.w - arrPoses[j].stQuat.w) *
+        	(arrPoses[i].stQuat.w - arrPoses[j].stQuat.w)
+    	);
+	END_FOR
+END_FOR
+
+//initialization of dijkstra
+FOR i := 0 to 11 DO
+	Distance[i] := 99999;
+	Previous[i] := -1;
+	Visited[i] := FALSE;
+END_FOR
+
+Distance[InitialPose] := 0;
+
+
+FOR k := 0 to 11 DO
+	IF NOT (Visited[i]) AND (Distance[i] < MinDistance) THEN
+		MinDistance := Distance[i];
+		CurrentPose := i;
+	END_IF
+
+	Visited[CurrentPose] := TRUE; //this should add the pose to the array
+
+
+
 
 CurrentPose := EndPose
 WHILE CurrentPose <> -1 DO
