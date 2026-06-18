@@ -1,0 +1,56 @@
+PROGRAM MAIN
+
+VAR
+	i := INT;
+	j := INT; 
+	
+	Cost := REAL;
+	
+	InitialPose := INT; //initial pose
+	FinalPose := INT; //final pose
+	
+	Distance : ARRAY[0..11] OF LREAL;
+	Previous : ARRAY[0..11] OF INT;
+	Visited : ARRAY[0..11] OF BOOL;
+	
+	Path : ARRAY[0..11] OF INT;
+	PathLength : INT := 0;
+	CurrentPose := INT;
+
+END_VAR
+
+
+  ////
+
+  
+		//initial dijkstra path finding using x/z axis and degrees turned
+Cost[i,j] :=
+    SQRT(
+        (arrPoses[i].stQuat.x - arrPoses[j].stQuat.x) *
+        (arrPoses[i].stQuat.x - arrPoses[j].stQuat.x)
+
+        +
+
+        (arrPoses[i].stQuat.y - arrPoses[j].stQuat.y) *
+        (arrPoses[i].stQuat.y - arrPoses[j].stQuat.y)
+
+        +
+
+        (arrPoses[i].stQuat.z - arrPoses[j].stQuat.z) *
+        (arrPoses[i].stQuat.z - arrPoses[j].stQuat.z)
+
+        +
+
+        (arrPoses[i].stQuat.w - arrPoses[j].stQuat.w) *
+        (arrPoses[i].stQuat.w - arrPoses[j].stQuat.w)
+    );
+
+CurrentPose := EndPose
+WHILE CurrentPose <> -1 DO
+	
+	Path[PathLength] := CurrentPose;
+	PathLength := PathLength +1;
+	
+	CurrentPose := Previous[CurrentPose];
+
+END_WHILE
